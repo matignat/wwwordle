@@ -1,0 +1,35 @@
+from django import forms
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+
+User = get_user_model()
+
+class RegisterForm(forms.Form):
+    username  = forms.CharField(max_length=150)
+    email     = forms.EmailField()
+    password1 = forms.CharField(widget=forms.PasswordInput, label="Password")
+    password2 = forms.CharField(widget=forms.PasswordInput, label="Confirm Password")
+
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+        if User.objects.filter(username=username).exists():
+            raise ValidationError("A user with that username already exists.")
+        
+        return username
+
+    def clean(self):
+        cleaned = super().clean()
+        p1 = cleaned.get("password1")
+        p2 = cleaned.get("password2")
+        if p1 != p2: 
+            raise ValidationError("Passwords do not match.")
+        
+        return cleaned
+
+    def save(self):
+        data = self.cleaned_data
+        return User.objects.create_user(
+            username=data["username"],
+            email=data["email"],
+            password=data["password1"],
+        )
