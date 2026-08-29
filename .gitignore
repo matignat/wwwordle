@@ -1,0 +1,23 @@
+# Python / Django
+.venv/
+venv/
+ENV/
+**/__pycache__/
+*.py[cod]
+db.sqlite3
+*.log
+
+# Node / TypeScript
+node_modules/
+dist/
+build/
+
+# Środowisko i konfiguracja lokalna
+.env
+.env.local
+
+# IDE i systemowe
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

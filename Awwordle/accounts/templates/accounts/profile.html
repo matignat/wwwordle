@@ -1,0 +1,52 @@
+{% extends "pages/base.html" %}
+
+{% block content %}
+<section class="profile-page">
+    <div class="profile-card">
+        <div class="profile-card__header">
+            <p class="profile-card__eyebrow">Account</p>
+            <h1 class="profile-card__title">Profile</h1>
+            <p class="profile-card__subtitle">
+                Welcome back, {{ user.username }}!
+            </p>
+        </div>
+
+        <div class="profile-card__content">
+            <div class="profile-card__section">
+                <h2 class="profile-card__section-title">Account details</h2>
+
+                <ul class="profile-stats">
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Email</span>
+                        <span class="profile-stats__value">{{ user.email|default:"-" }}</span>
+                    </li>
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Joined</span>
+                        <span class="profile-stats__value">{{ user.date_joined|date:"d M Y" }}</span>
+                    </li>
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Times played</span>
+                        <span class="profile-stats__value">{{ user.profile.play_count|default:"0" }}</span>
+                    </li>
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Wins</span>
+                        <span class="profile-stats__value">{{ user.profile.wins|default:"0" }}</span>
+                    </li>
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Winrate</span>
+                        <span class="profile-stats__value">{{ user.profile.winrate|floatformat:1|default:"0.0" }}%</span>
+                    </li>
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Points gained</span>
+                        <span class="profile-stats__value">{{ user.profile.points|default:"0" }}</span>
+                    </li>
+                    <li class="profile-stats__item">
+                        <span class="profile-stats__label">Best score</span>
+                        <span class="profile-stats__value">{{ user.profile.best_score|default:"0" }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

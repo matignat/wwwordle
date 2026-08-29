@@ -1,0 +1,35 @@
+<div class="leaderboard-simple">
+  {% if not user.is_authenticated %}
+    <div class="leaderboard-note">
+      <h3>Join the ranking</h3>
+      <p>Log in to start collecting points!.</p>
+    </div>
+  {% endif %}
+
+  <h2 class="leaderboard-simple__title">Leaderboard</h2>
+
+  <div class="leaderboard-simple__table-wrap">
+    <table class="leaderboard-simple__table">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Username</th>
+          <th scope="col">Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in leaderboard %}
+          <tr {% if user.is_authenticated and entry.user == user %}class="current-user"{% endif %}>
+            <td>#{{ forloop.counter }}</td>
+            <td>{{ entry.user.username }}</td>
+            <td>{{ entry.points }}</td>
+          </tr>
+        {% empty %}
+          <tr class="leaderboard-empty">
+            <td colspan="3">No players on the leaderboard yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
